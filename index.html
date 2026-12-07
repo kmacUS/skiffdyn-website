@@ -3,45 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coming soon</title>
-<meta name="robots" content="noindex">
+<title>Skiff Dyn · Deployed, safe and running</title>
+<meta name="description" content="Hosting for AI-built apps in New Zealand and Australia. We keep your app live, secure and watched.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23072E36'/%3E%3Cpath d='M7 13h19l13 11-13 11H7l8-11z' fill='%23F3EFE7'/%3E%3Cpath d='M31.5 17.6l7.5 6.4-7.5 6.4z' fill='%23F47A55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  :root{
+    --dark:#072E36; --accent:#D2401E; --coral:#F47A55; --sand:#F3EFE7;
+    --ink:#13252A; --body:#2C3E43; --muted:#4A5A5E; --line:#DCD7CC;
+    --mist:#CFE0E1; --sea:#9FC3C6;
+  }
+  *{box-sizing:border-box}
   html,body{margin:0}
-  body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F7F6F2;color:#13252A;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:48px 24px;box-sizing:border-box}
-  main{max-width:880px;width:100%;text-align:center}
-  h1{margin:0;font-size:clamp(44px,8vw,88px);font-weight:700;letter-spacing:-0.02em;line-height:1}
-  .lede{margin:16px 0 0;font-size:18px;color:#4A5A5E}
-  .team{margin-top:64px;display:flex;flex-wrap:wrap;gap:24px;text-align:left}
-  .person{flex:1 1 320px;background:#FFFFFF;border:1px solid #DCDDD6;border-radius:12px;padding:24px;display:flex;gap:18px;align-items:flex-start}
-  .photo{position:relative;flex:0 0 88px;height:88px;border-radius:50%;background:#0B4049;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;overflow:hidden}
+  body{background:var(--sand);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-0.01em}
+
+  /* Hero */
+  .hero{background:var(--dark);color:var(--sand);min-height:100vh;display:flex;flex-direction:column}
+  .bar{max-width:1200px;width:100%;margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--sand);text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:24px;letter-spacing:0.02em;text-transform:uppercase}
+  .bar .where{font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--sea)}
+  .stage{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:40px 24px 88px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:28px}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--sea)}
+  .hero h1{margin:0;font-size:clamp(44px,7.4vw,96px);line-height:0.95;color:#FFFFFF}
+  .hero h1 span{color:var(--coral)}
+  .lede{margin:0;font-size:clamp(17px,2vw,20px);line-height:1.5;color:var(--mist);max-width:560px}
+
+  /* The animated "enter" control: the bow sails along its wake to the button */
+  .enter{margin-top:20px;display:flex;align-items:center;gap:18px;text-decoration:none;color:#FFFFFF;flex-wrap:wrap;justify-content:center}
+  .track{position:relative;width:min(460px,72vw);height:56px}
+  .wake{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;width:calc(100% - 40px);border-radius:2px;
+        background:repeating-linear-gradient(90deg,var(--coral) 0 22px,transparent 22px 34px);
+        transform-origin:left center;transform:scaleX(0);opacity:.9;
+        -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);
+        animation:wake 2.2s cubic-bezier(.2,.7,.2,1) .3s forwards, flow .9s linear 2.5s infinite}
+  .bow{position:absolute;top:50%;left:0;width:52px;height:52px;margin-top:-26px;
+       animation:sail 2.2s cubic-bezier(.2,.7,.2,1) .3s forwards, nudge 1.4s ease-in-out 2.5s infinite}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#FFFFFF;padding:18px 28px;border-radius:6px;font-weight:700;font-size:17px;position:relative;
+       opacity:0;animation:arrive .5s ease-out 2.1s forwards}
+  .btn::after{content:"";position:absolute;inset:-6px;border-radius:10px;border:2px solid var(--coral);opacity:0;animation:ping 2.8s ease-out 2.8s infinite}
+  .btn svg{transition:transform .2s ease}
+  .enter:hover .btn,.enter:focus-visible .btn{background:#B9361A}
+  .enter:hover .btn svg,.enter:focus-visible .btn svg{transform:translateX(4px)}
+  .enter:hover .bow,.enter:focus-visible .bow{animation-duration:2.2s,.6s}
+  .enter:focus-visible{outline:3px solid var(--coral);outline-offset:8px;border-radius:8px}
+  .hint{font-size:14px;color:var(--sea);margin:0}
+
+  @keyframes sail{from{left:0}to{left:calc(100% - 52px)}}
+  @keyframes wake{to{transform:scaleX(1)}}
+  @keyframes flow{from{background-position:0 0}to{background-position:34px 0}}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(9px)}}
+  @keyframes arrive{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+  @keyframes ping{0%{opacity:.8;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.12)}}
+
+  @media (prefers-reduced-motion: reduce){
+    .wake,.bow,.btn,.btn::after{animation:none}
+    .wake{transform:scaleX(1)}
+    .bow{left:calc(100% - 52px)}
+    .btn{opacity:1}
+  }
+
+  /* Founders */
+  .team-wrap{max-width:1000px;margin:0 auto;padding:96px 24px 72px}
+  .team-wrap h2{margin:0 0 12px;font-size:clamp(34px,4.4vw,48px);line-height:1;color:var(--dark)}
+  .team-wrap .intro{margin:0 0 36px;font-size:18px;line-height:1.55;color:var(--body);max-width:680px}
+  .team{display:flex;flex-wrap:wrap;gap:24px}
+  .person{flex:1 1 360px;background:#FFFFFF;border:1px solid var(--line);border-radius:10px;padding:26px;display:flex;gap:20px;align-items:flex-start}
+  .photo{position:relative;flex:0 0 84px;height:84px;border-radius:50%;background:var(--dark);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:28px;overflow:hidden}
   .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  h2{margin:0;font-size:22px}
-  .role{margin:4px 0 10px;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A5A5E}
-  .person p{margin:0;font-size:16px;line-height:1.55;color:#2C3E43}
+  .person h3{margin:0;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px;color:var(--dark)}
+  .role{margin:4px 0 10px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)}
+  .person p{margin:0;font-size:16px;line-height:1.55;color:var(--body)}
+
+  footer{background:var(--dark);color:var(--sea);font-size:14px}
+  footer div{max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  footer a{color:#FFFFFF}
 </style>
 </head>
 <body>
-<main>
-<h1>Coming soon.</h1>
-<p class="lede">Something new is on its way.</p>
-<section class="team" aria-label="Founders">
-  <div class="person">
-    <div class="photo">DM<img src="Daniel.jpeg" alt="Daniel McCallum" onerror="this.remove()"></div>
-    <div>
-      <h2>Daniel McCallum</h2>
-      <div class="role">Sydney</div>
-      <p>Daniel has spent 15 years growing Envizi, the sustainability data platform now part of IBM, where he leads product as Product Director. He's bringing a career of shipping software that businesses depend on to the apps they're now building for themselves with AI.</p>
-    </div>
+
+<section class="hero">
+  <div class="bar">
+    <a class="brand" href="site.html">
+      <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11h22l15 13-15 13H5l9-13z" fill="#F3EFE7"/><path d="M33 16.2l9 7.8-9 7.8z" fill="#F47A55"/></svg>
+      Skiff Dyn
+    </a>
+    <span class="where">NZ · Australia</span>
   </div>
-  <div class="person">
-    <div class="photo">KM<img src="kerry.jpeg" alt="Kerry McCallum" onerror="this.remove()"></div>
-    <div>
-      <h2>Kerry McCallum</h2>
-      <div class="role">New Zealand</div>
-      <p>Kerry is an engineer who has gone from designing infrastructure and exploring for geothermal energy to building data platforms at Palantir. Today he advises Dewhurst Group and Zelandez, builds his own AI-powered apps, and knows exactly what it takes to keep them running.</p>
+
+  <div class="stage">
+    <div class="eyebrow">Hosting for AI-built apps</div>
+    <h1>Deployed,<br>safe and<br><span>running.</span></h1>
+    <p class="lede">You built it with AI. We keep it live, secure and watched, so you can get back to running your business.</p>
+
+    <a class="enter" href="site.html" aria-label="Enter Skiff Dyn">
+      <span class="track" aria-hidden="true">
+        <span class="wake"></span>
+        <svg class="bow" viewBox="0 0 48 48"><path d="M5 11h22l15 13-15 13H5l9-13z" fill="#F3EFE7"/><path d="M33 16.2l9 7.8-9 7.8z" fill="#F47A55"/></svg>
+      </span>
+      <span class="btn">Enter Skiff Dyn
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+    <p class="hint">Works with apps from Lovable, Bolt, Replit, v0, Cursor, Claude and more.</p>
+  </div>
+</section>
+
+<section class="team-wrap" aria-labelledby="crew">
+  <h2 id="crew">Who we are</h2>
+  <p class="intro">Two brothers, one in Sydney and one in New Zealand, who have spent their careers on software and engineering that has to keep working.</p>
+  <div class="team">
+    <div class="person">
+      <div class="photo">DM<img src="Daniel.jpeg" alt="Daniel McCallum" onerror="this.remove()"></div>
+      <div>
+        <h3>Daniel McCallum</h3>
+        <div class="role">Founder · Sydney</div>
+        <p>Daniel has spent 15 years growing Envizi, the sustainability data platform now part of IBM, where he leads product as Product Director. He's bringing a career of shipping software that businesses depend on to the apps they're now building for themselves with AI.</p>
+      </div>
+    </div>
+    <div class="person">
+      <div class="photo">KM<img src="kerry.jpeg" alt="Kerry McCallum" onerror="this.remove()"></div>
+      <div>
+        <h3>Kerry McCallum</h3>
+        <div class="role">Co-founder · New Zealand</div>
+        <p>Kerry is an engineer who has gone from designing infrastructure and exploring for geothermal energy to building data platforms at Palantir. Today he advises Dewhurst Group and Zelandez, builds his own AI-powered apps, and knows exactly what it takes to keep them running.</p>
+      </div>
     </div>
   </div>
 </section>
-</main>
+
+<footer>
+  <div><span>© 2026 Skiff Dyn · New Zealand and Australia</span><a href="site.html">Enter the site →</a></div>
+</footer>
+
 </body>
 </html>

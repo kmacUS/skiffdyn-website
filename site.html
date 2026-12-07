@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skiff Dyn · Hosting for AI-built apps</title>
+<meta name="description" content="Skiff Dyn keeps apps built with AI tools live, secure and watched, for small businesses in New Zealand and Australia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23072E36'/%3E%3Cpath d='M7 13h19l13 11-13 11H7l8-11z' fill='%23F3EFE7'/%3E%3Cpath d='M31.5 17.6l7.5 6.4-7.5 6.4z' fill='%23F47A55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark:#072E36; --accent:#D2401E; --accent-hover:#B9361A; --coral:#F47A55; --sand:#F3EFE7;
+    --ink:#13252A; --body:#2C3E43; --muted:#4A5A5E; --line:#DCD7CC;
+    --mist:#CFE0E1; --sea:#9FC3C6; --ok:#0B6E5F; --rule:#174650;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0}
+  body{background:var(--sand);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-0.01em;margin:0}
+  p{margin:0}
+  a{color:var(--dark)} a:hover{color:var(--accent)}
+  .wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+  .dark{background:var(--dark);color:var(--sand)}
+  .btn{display:inline-block;text-decoration:none;background:var(--accent);color:#FFFFFF;padding:16px 26px;border-radius:6px;font-weight:700;font-size:16px}
+  .btn:hover{background:var(--accent-hover);color:#FFFFFF}
+  .btn-ghost{display:inline-block;text-decoration:none;border:2px solid var(--sand);color:var(--sand);padding:14px 24px;border-radius:6px;font-weight:700;font-size:16px}
+  .btn-ghost:hover{background:rgba(243,239,231,.08);color:#FFFFFF}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase}
+  .card{background:#FFFFFF;border:1px solid var(--line);border-radius:8px}
+  ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45}
+
+  /* Header */
+  header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--sand);font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:26px;letter-spacing:0.02em;text-transform:uppercase}
+  .brand:hover{color:#FFFFFF}
+  nav{display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;font-weight:500}
+  nav a{text-decoration:none;color:var(--sand)} nav a:hover{color:var(--coral)}
+  nav .btn{padding:12px 18px;font-size:15px}
+
+  /* Hero */
+  .hero{display:flex;flex-wrap:wrap;gap:64px;align-items:center;padding-top:64px;padding-bottom:112px}
+  .hero-copy{flex:1 1 500px;min-width:0;display:flex;flex-direction:column;gap:28px}
+  .hero-copy .eyebrow{color:var(--sea)}
+  .hero h1{font-size:clamp(48px,6.2vw,86px);line-height:0.95;color:#FFFFFF}
+  .hero h1 span{color:var(--coral)}
+  .hero .lede{font-size:20px;line-height:1.5;color:var(--mist);max-width:520px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .small-sea{font-size:14px;color:var(--sea)}
+  .dash{flex:1 1 420px;min-width:0;background:var(--sand);color:var(--ink);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .dash-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.08em}
+  .app{background:#FFFFFF;border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .app b{display:block;font-weight:600;font-size:16px}
+  .app small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+  .status{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;color:var(--ok)}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .status.fixed{color:var(--accent)}
+  .note{font-size:12px;color:var(--muted);padding-top:4px}
+
+  /* Problem */
+  .problem{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;padding-top:104px;padding-bottom:56px}
+  .problem h2{flex:1 1 380px;font-size:50px;line-height:1;color:var(--dark)}
+  .problem h2 span{color:var(--accent)}
+  .problem .text{flex:2 1 520px;display:flex;flex-direction:column;gap:14px;font-size:18px;line-height:1.6;color:var(--body)}
+
+  /* Pillars */
+  .section{padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:36px}
+  .section > h2{font-size:44px;line-height:1;color:var(--dark)}
+  .pillars{display:flex;flex-wrap:wrap;gap:20px}
+  .pillar{flex:1 1 300px;min-width:0;border-top:4px solid var(--dark);padding:28px;display:flex;flex-direction:column;gap:14px}
+  .num{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:700;color:var(--accent)}
+  .pillar h3{font-size:34px;line-height:1;color:var(--dark)}
+  .pillar .lead{font-size:17px;line-height:1.5;font-weight:500}
+  .pillar ul{color:var(--body)}
+
+  /* Steps + report */
+  .how{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;padding-top:56px;padding-bottom:112px}
+  .steps{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:28px}
+  .steps h2{font-size:44px;line-height:1;color:var(--dark)}
+  .step{display:flex;gap:18px}
+  .step-n{flex:0 0 48px;height:48px;border-radius:6px;background:var(--dark);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:24px}
+  .step b{display:block;font-weight:700;font-size:18px;margin-bottom:6px}
+  .step p{font-size:16px;line-height:1.5;color:var(--muted)}
+  .report{flex:1 1 400px;min-width:0;padding:28px;display:flex;flex-direction:column;gap:16px}
+  .report .eyebrow{font-size:12px;letter-spacing:0.1em;color:var(--muted)}
+  .stats{display:flex;flex-wrap:wrap;gap:12px}
+  .stat{flex:1 1 140px;background:var(--sand);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:2px}
+  .stat b{font-family:"Space Grotesk",sans-serif;font-size:34px;font-weight:700;color:var(--dark)}
+  .stat span{font-size:14px;color:var(--muted)}
+  .caught{font-size:15px;line-height:1.5;border-left:4px solid var(--accent);padding:4px 0 4px 14px}
+  .report .fine{font-size:13px;color:var(--muted)}
+
+  /* Pricing */
+  .pricing{padding-top:104px;padding-bottom:104px;display:flex;flex-direction:column;gap:36px}
+  .pricing h2{font-size:50px;line-height:1;color:#FFFFFF}
+  .pricing .sub{margin-top:12px;font-size:18px;color:var(--mist)}
+  .plans{display:flex;flex-wrap:wrap;gap:20px}
+  .plan{flex:1 1 300px;min-width:0;background:var(--sand);color:var(--ink);border:3px solid var(--sand);border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:14px}
+  .plan.popular{border-color:var(--accent)}
+  .plan-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .plan h3{font-size:26px;color:var(--dark)}
+  .tag{font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent)}
+  .price{font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:700}
+  .price span{font-family:Inter,sans-serif;font-size:15px;font-weight:500}
+  .plan .who{font-size:15px;line-height:1.5;color:var(--muted)}
+
+  /* Crew */
+  .crew{padding-top:104px;padding-bottom:104px;display:flex;flex-direction:column;gap:36px}
+  .crew h2{font-size:50px;line-height:1;color:var(--dark)}
+  .crew .intro{margin-top:12px;font-size:18px;line-height:1.55;color:var(--body);max-width:680px}
+  .people{display:flex;flex-wrap:wrap;gap:20px}
+  .person{flex:1 1 380px;min-width:0;padding:28px;display:flex;gap:20px;align-items:flex-start}
+  .photo{position:relative;flex:0 0 80px;height:80px;border-radius:50%;background:var(--dark);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:28px;overflow:hidden}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .person > div:last-child{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .person h3{font-size:26px;color:var(--dark)}
+  .role{font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)}
+  .person p{font-size:16px;line-height:1.55;color:var(--body)}
+  .person a{font-size:15px;font-weight:600}
+
+  /* FAQ */
+  .faq{border-top:1px solid var(--line)}
+  .faq .wrap{max-width:880px;padding-top:104px;padding-bottom:104px;display:flex;flex-direction:column;gap:24px}
+  .faq h2{font-size:44px;color:var(--dark)}
+  .qa{border-top:2px solid var(--dark);padding-top:18px;display:flex;flex-direction:column;gap:8px}
+  .qa h3{font-size:22px;line-height:1.25;text-transform:none;letter-spacing:0;color:var(--dark)}
+  .qa p{font-size:16px;line-height:1.55;color:var(--body)}
+
+  /* Closing */
+  .closing{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+  .closing > div{flex:1 1 480px;display:flex;flex-direction:column;gap:12px}
+  .closing h2{font-size:50px;line-height:1;color:#FFFFFF}
+  .closing p{font-size:18px;color:var(--mist)}
+  .closing .btn{padding:18px 28px;font-size:17px}
+  .foot{border-top:1px solid var(--rule);padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--sea)}
+
+  @media (max-width:700px){
+    nav{gap:16px}
+    .hero{padding-top:32px;padding-bottom:72px;gap:40px}
+    .problem h2,.pricing h2,.crew h2,.closing h2{font-size:36px}
+    .section > h2,.steps h2,.faq h2{font-size:32px}
+    .problem,.crew,.pricing,.faq .wrap{padding-top:72px}
+    .person{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<section id="top" class="dark">
+  <header class="wrap">
+    <a class="brand" href="index.html" aria-label="Skiff Dyn home">
+      <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11h22l15 13-15 13H5l9-13z" fill="#F3EFE7"/><path d="M33 16.2l9 7.8-9 7.8z" fill="#F47A55"/></svg>
+      Skiff Dyn
+    </a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#crew">Who we are</a>
+      <a class="btn" href="#start">Free app check</a>
+    </nav>
+  </header>
+
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Hosting for AI-built apps · NZ and Australia</div>
+      <h1>Deployed,<br>safe and<br><span>running.</span></h1>
+      <p class="lede">You built it with AI. We keep it live, secure and watched, so you can get back to running your business.</p>
+      <div class="actions">
+        <a class="btn" href="#start">Get a free app check</a>
+        <a class="btn-ghost" href="#how">See how it works</a>
+      </div>
+      <p class="small-sea">Works with apps from Lovable, Bolt, Replit, v0, Cursor, Claude and more.</p>
+    </div>
+
+    <div class="dash" aria-label="Example dashboard">
+      <div class="dash-head"><span>Harbourside Joinery · 4 apps</span><span>2 min ago</span></div>
+      <div class="app"><div><b>Quote builder</b><small>Live · last check passed</small></div><span class="status">Running</span></div>
+      <div class="app"><div><b>Job tracker</b><small>Live · backed up 03:00</small></div><span class="status">Running</span></div>
+      <div class="app"><div><b>Client portal</b><small>Exposed key found and fixed</small></div><span class="status fixed">Fixed</span></div>
+      <div class="app"><div><b>Staff rosters</b><small>Live · login secured</small></div><span class="status">Running</span></div>
+      <div class="note">Example dashboard. Business name is illustrative.</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap problem">
+  <h2>Building the app was the <span>easy part.</span></h2>
+  <div class="text">
+    <p>AI tools make working apps in an afternoon. They rarely make them safe to put real customer data into. When security firm Escape scanned more than 5,600 live AI-built apps in late 2025, it found over 2,000 vulnerabilities and 400+ exposed secrets.</p>
+    <p>Most small businesses don't have anyone to notice when a login breaks, a key leaks or the app quietly goes down. That's the job we take on.</p>
+  </div>
+</section>
+
+<section id="how" class="wrap section">
+  <h2>Three promises. Checked every day.</h2>
+  <div class="pillars">
+    <div class="card pillar">
+      <div class="num">01</div>
+      <h3>Deployed</h3>
+      <p class="lead">Your app, live on your own domain, without touching a server.</p>
+      <ul><li>Connect GitHub or upload an export</li><li>Your domain, with SSL</li><li>Staff sign in with Google or Microsoft</li><li>Separate test and live copies</li></ul>
+    </div>
+    <div class="card pillar">
+      <div class="num">02</div>
+      <h3>Safe</h3>
+      <p class="lead">Every update is checked before it goes live.</p>
+      <ul><li>Scans for exposed keys and open endpoints</li><li>Checks logins and sessions</li><li>Secrets kept in secure storage</li><li>Nightly backups you can restore</li></ul>
+    </div>
+    <div class="card pillar">
+      <div class="num">03</div>
+      <h3>Running</h3>
+      <p class="lead">We watch it so you don’t have to.</p>
+      <ul><li>Uptime and error monitoring</li><li>Alerts in plain English</li><li>A one-page report every month</li><li>Optional on-call engineer</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap how">
+  <div class="steps">
+    <h2>Live in a day. Watched from then on.</h2>
+    <div class="step"><div class="step-n">1</div><div><b>Connect your app</b><p>Link the GitHub repo from your AI builder, or send us the export.</p></div></div>
+    <div class="step"><div class="step-n">2</div><div><b>We check it</b><p>An automatic security and readiness scan, with fixes explained in plain English.</p></div></div>
+    <div class="step"><div class="step-n">3</div><div><b>It goes live, and stays watched</b><p>Your domain, your logins, with monitoring and backups from day one.</p></div></div>
+  </div>
+  <div class="card report">
+    <div class="eyebrow">Your monthly report · November</div>
+    <div class="stats">
+      <div class="stat"><b>99.9%</b><span>Uptime</span></div>
+      <div class="stat"><b>12</b><span>Updates deployed</span></div>
+      <div class="stat"><b>1</b><span>Issue caught</span></div>
+      <div class="stat"><b>30</b><span>Nightly backups</span></div>
+    </div>
+    <p class="caught"><strong>Caught and fixed:</strong> a payment API key was visible in the client portal's code. We moved it to secure storage before it was misused.</p>
+    <p class="fine">Sample report. One page, plain English, in your inbox every month.</p>
+  </div>
+</section>
+
+<section id="pricing" class="dark">
+  <div class="wrap pricing">
+    <div><h2>One flat monthly price.</h2><p class="sub">Priced per business, not per click. No usage surprises.</p></div>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-top"><h3>Dinghy</h3></div>
+        <div class="price">[YOUR PRICE]<span> / month</span></div>
+        <p class="who">For one person or a small team with a few apps.</p>
+        <ul><li>Up to 3 apps</li><li>Security scan on every deploy</li><li>Monitoring and backups</li><li>Monthly report</li></ul>
+      </div>
+      <div class="plan popular">
+        <div class="plan-top"><h3>Skiff</h3><span class="tag">Most popular</span></div>
+        <div class="price">[YOUR PRICE]<span> / month</span></div>
+        <p class="who">For businesses running several internal tools.</p>
+        <ul><li>Up to 10 apps</li><li>Company logins (Google, Microsoft)</li><li>Test and live environments</li><li>Everything in Dinghy</li></ul>
+      </div>
+      <div class="plan">
+        <div class="plan-top"><h3>Skiff + Crew</h3></div>
+        <div class="price">[YOUR PRICE]<span> / month</span></div>
+        <p class="who">When you want a person who knows your apps.</p>
+        <ul><li>Everything in Skiff</li><li>Named engineer on call</li><li>Hands-on fixes each month</li><li>Quarterly review</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="crew" class="wrap crew">
+  <div><h2>Who we are</h2><p class="intro">Two brothers, one in Sydney and one in New Zealand, who have spent their careers on software and engineering that has to keep working. Skiff Dyn is the crew we wished small businesses had.</p></div>
+  <div class="people">
+    <div class="card person">
+      <div class="photo">DM<img src="Daniel.jpeg" alt="Daniel McCallum" onerror="this.remove()"></div>
+      <div>
+        <h3>Daniel McCallum</h3>
+        <div class="role">Founder · Sydney</div>
+        <p>Daniel is a Product Director at IBM in Sydney, leading product for Envizi, the energy and sustainability data platform. He has spent 15 years there, from project and client-service roles through product management, and before that ran his own consultancy, Eco Balance. He knows what it takes to keep software running for customers who depend on it every day.</p>
+        <a href="https://www.linkedin.com/in/daniel-mccallum-52939613/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="card person">
+      <div class="photo">KM<img src="kerry.jpeg" alt="Kerry McCallum" onerror="this.remove()"></div>
+      <div>
+        <h3>Kerry McCallum</h3>
+        <div class="role">Co-founder · New Zealand</div>
+        <p>Kerry is an engineer whose career runs from infrastructure design at Connell Wagner and MMM Group, through five years as a geothermal exploration engineer, to three years at Palantir Technologies. He now advises Dewhurst Group and Zelandez, works in English and Spanish, and builds and runs his own AI-assisted apps.</p>
+        <a href="https://www.linkedin.com/in/kerry-mccallum-56204422/">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="qa"><h3>Do I need to know how to code?</h3><p>No. If you can build an app with an AI tool, you can put it on Skiff Dyn. We explain anything we find in plain English.</p></div>
+    <div class="qa"><h3>Which tools do you support?</h3><p>Most web apps from Lovable, Bolt, Replit, v0, Cursor and Claude. If yours runs on Node or Python with a standard database, we can host it.</p></div>
+    <div class="qa"><h3>Is my app guaranteed to be secure?</h3><p>No one can honestly promise that. What we promise is that every update is scanned, your secrets are stored properly, and we watch for problems and tell you fast.</p></div>
+    <div class="qa"><h3>Can I leave?</h3><p>Yes. Your code and data are yours. We’ll export everything for you if you move on.</p></div>
+  </div>
+</section>
+
+<section id="start" class="dark">
+  <div class="wrap closing">
+    <div><h2>Send us your app. We'll tell you what we find.</h2><p>A free security and readiness check, written up in plain English. No obligation.</p></div>
+    <a class="btn" href="mailto:[YOUR EMAIL]?subject=Free%20app%20check">Get a free app check</a>
+  </div>
+  <div class="wrap foot"><span>© 2026 Skiff Dyn · New Zealand and Australia</span><span>Deployed, safe and running.</span></div>
+</section>
+
+</body>
+</html>
